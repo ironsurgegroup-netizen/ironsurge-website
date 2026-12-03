@@ -1,0 +1,144 @@
+<!--
+  IRONSURGE: RECENT WORK + TESTIMONIAL RIBBON + SOCIAL ICONS
+  How to add:
+  1. Upload the "images" folder to your website repo (same level as index.html).
+  2. Copy the STYLE block into your site's head.
+  3. Paste SECTION 0 (recent work) and SECTION 1 (reviews) right above your footer.
+  4. Paste SECTION 2 inside your footer.
+  5. Paste the SCRIPT block right before the closing body tag.
+  6. Optional menu links:  <a href="#recent-work">Recent Work</a>  <a href="#reviews">What Our Customers Say</a>
+  7. Replace the 2 placeholder links marked PASTE_..._HERE.
+-->
+
+<style>
+  .is-work { background:#111; color:#f3f3f3; padding:48px 0 32px; scroll-margin-top:80px; }
+  .is-reviews { background:#0b0b0b; color:#f3f3f3; padding:48px 0; scroll-margin-top:80px; }
+  .is-work h2, .is-reviews h2 { text-align:center; font-size:1.8rem; margin:0 0 24px; color:#fff; padding:0 20px; }
+
+  .is-ribbon-wrap { position:relative; }
+  .is-ribbon { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 16px; cursor:grab; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .is-ribbon::-webkit-scrollbar { display:none; }
+  .is-ribbon.is-dragging { cursor:grabbing; scroll-snap-type:none; user-select:none; }
+
+  .is-photo { flex:0 0 280px; scroll-snap-align:start; margin:0; }
+  .is-photo img { width:100%; height:340px; object-fit:cover; border-radius:10px; display:block; pointer-events:none; }
+  .is-photo figcaption { color:#bdbdbd; font-size:.85rem; margin-top:8px; }
+
+  .is-card { flex:0 0 300px; scroll-snap-align:start; background:#161616; border:1px solid #2a2a2a; border-top:3px solid #c9a227; border-radius:10px; padding:20px; display:flex; flex-direction:column; }
+  .is-quote { margin:0 0 14px; line-height:1.5; flex:1; font-size:.95rem; }
+  .is-who { font-weight:700; color:#fff; }
+  .is-src { font-size:.8rem; color:#9a9a9a; }
+
+  .is-arrow { position:absolute; top:45%; transform:translateY(-50%); background:#c9a227; color:#0b0b0b; border:none; width:38px; height:38px; border-radius:50%; font-size:1.2rem; font-weight:700; cursor:pointer; z-index:2; }
+  .is-arrow.is-left { left:6px; } .is-arrow.is-right { right:6px; }
+  @media (max-width:700px) { .is-arrow { display:none; } }
+
+  .is-hint { text-align:center; font-size:.8rem; color:#777; margin-top:4px; }
+  .is-rate { text-align:center; margin-top:20px; font-size:.9rem; color:#bdbdbd; padding:0 20px; }
+  .is-rate a { color:#c9a227; text-decoration:underline; margin:0 6px; }
+
+  .is-social { display:flex; gap:14px; justify-content:center; align-items:center; padding:16px 0; }
+  .is-social a { display:inline-flex; align-items:center; gap:6px; color:#c9a227; text-decoration:none; font-size:.9rem; }
+  .is-social a:hover { color:#fff; }
+  .is-social svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+</style>
+
+
+<!-- ===================== SECTION 0: RECENT WORK ===================== -->
+<section class="is-work" id="recent-work">
+  <h2>Recent work</h2>
+  <div class="is-ribbon-wrap">
+    <button class="is-arrow is-left" aria-label="Previous">&#8249;</button>
+    <div class="is-ribbon">
+      <figure class="is-photo"><img src="images/office-cleanout-truck-trailer.jpg" alt="Truck and trailer loaded with office chairs and exercise equipment" loading="lazy"><figcaption>Office cleanout, Wilmington</figcaption></figure>
+      <figure class="is-photo"><img src="images/office-cleanout-treadmill-elliptical.jpg" alt="Treadmill, elliptical and office chairs strapped on the trailer" loading="lazy"><figcaption>Treadmill, elliptical and office chairs</figcaption></figure>
+      <figure class="is-photo"><img src="images/office-cleanout-desk-cabinets.jpg" alt="Desk, filing cabinets and wooden chairs on the truck and trailer" loading="lazy"><figcaption>Desks, filing cabinets and chairs</figcaption></figure>
+      <figure class="is-photo"><img src="images/office-cleanout-filing-cabinets.jpg" alt="Filing cabinets and desk loaded on the trailer" loading="lazy"><figcaption>Second load from the same cleanout</figcaption></figure>
+      <figure class="is-photo"><img src="images/junk-removal-bench-box-springs.jpg" alt="Iron bench, box springs and rocking chair strapped on the trailer" loading="lazy"><figcaption>Box springs, iron bench and rocking chair</figcaption></figure>
+    </div>
+    <button class="is-arrow is-right" aria-label="Next">&#8250;</button>
+  </div>
+  <div class="is-hint">Swipe or drag to see more</div>
+</section>
+
+
+<!-- ===================== SECTION 1: TESTIMONIAL RIBBON ===================== -->
+<section class="is-reviews" id="reviews">
+  <h2>What our customers have to say</h2>
+  <div class="is-ribbon-wrap">
+    <button class="is-arrow is-left" aria-label="Previous">&#8249;</button>
+    <div class="is-ribbon">
+      <div class="is-card">
+        <p class="is-quote">"The young men from Ironsurge are exceptional. I had a tremendous amount of work for them and they accepted every challenge. What I expected to take 5 to 8 hours, they accomplished in 4. They were thoughtful, efficient, and on time. I have a similar job upcoming and I will use them again soon."</p>
+        <div class="is-who">Jim W.</div><div class="is-src">Google</div>
+      </div>
+      <div class="is-card">
+        <p class="is-quote">"I had Jack from Ironsurge Group give me a quote and it was really a reasonable price, and Jack was very professional and on time picking up the heavy stuff. I would highly recommend Jack from Ironsurge."</p>
+        <div class="is-who">Julie N.</div><div class="is-src">Google</div>
+      </div>
+      <div class="is-card">
+        <p class="is-quote">"I had Jack at Ironsurge haul away a large bit of junk from my house. Jack was well spoken, and the work done was professional and quick, especially for the price. Would hire again!"</p>
+        <div class="is-who">Sammy B.</div><div class="is-src">Nextdoor</div>
+      </div>
+      <div class="is-card">
+        <p class="is-quote">"Jack was very prompt and always responded quickly to texts about the job. I'm so glad he was the one I chose to haul away several items. He was very kind and he got the job done effectively."</p>
+        <div class="is-who">Vicki H.</div><div class="is-src">Google</div>
+      </div>
+      <div class="is-card">
+        <p class="is-quote">"Jack is a fine young man trying to grow his business who I would hire again for helping to remove my items. He came promptly and worked hard. Definitely a person who I would recommend."</p>
+        <div class="is-who">Scott U.</div><div class="is-src">Nextdoor</div>
+      </div>
+      <div class="is-card">
+        <p class="is-quote">"He was right on time, he helped me position the carpet a couple of different ways. Highly recommend Jack, he will do quality work for you."</p>
+        <div class="is-who">Susan C.</div><div class="is-src">Nextdoor</div>
+      </div>
+      <div class="is-card">
+        <p class="is-quote">"Great experience with Jack! Amazing customer service and skill."</p>
+        <div class="is-who">Kari W.</div><div class="is-src">Google</div>
+      </div>
+      <div class="is-card">
+        <p class="is-quote">"Amazing company and service!"</p>
+        <div class="is-who">Brayden H.</div><div class="is-src">Google</div>
+      </div>
+    </div>
+    <button class="is-arrow is-right" aria-label="Next">&#8250;</button>
+  </div>
+  <div class="is-hint">Swipe or drag to see more</div>
+  <div class="is-rate">
+    Worked with us? Let us know how we did:
+    <a href="PASTE_GOOGLE_REVIEW_LINK_HERE" target="_blank" rel="noopener">Google</a>
+    <a href="PASTE_NEXTDOOR_PAGE_LINK_HERE" target="_blank" rel="noopener">Nextdoor</a>
+  </div>
+</section>
+
+
+<!-- ===================== SECTION 2: SOCIAL ICONS (inside footer) ===================== -->
+<div class="is-social">
+  <a href="https://www.instagram.com/ironsurgegroup/" target="_blank" rel="noopener" aria-label="Instagram">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5"/></svg>
+    Instagram
+  </a>
+  <a href="PASTE_NEXTDOOR_PAGE_LINK_HERE" target="_blank" rel="noopener" aria-label="Nextdoor">
+    <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+    Nextdoor
+  </a>
+  <a href="PASTE_GOOGLE_REVIEW_LINK_HERE" target="_blank" rel="noopener" aria-label="Google">
+    <svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>
+    Google
+  </a>
+</div>
+
+
+<!-- ===================== SCRIPT (right before the closing body tag) ===================== -->
+<script>
+  document.querySelectorAll('.is-ribbon-wrap').forEach(function (wrap) {
+    var r = wrap.querySelector('.is-ribbon');
+    var down = false, startX = 0, startScroll = 0;
+    r.addEventListener('mousedown', function (e) { down = true; startX = e.pageX; startScroll = r.scrollLeft; r.classList.add('is-dragging'); });
+    window.addEventListener('mouseup', function () { down = false; r.classList.remove('is-dragging'); });
+    r.addEventListener('mousemove', function (e) { if (!down) return; e.preventDefault(); r.scrollLeft = startScroll - (e.pageX - startX); });
+    var step = function () { return r.firstElementChild.offsetWidth + 16; };
+    wrap.querySelector('.is-left').addEventListener('click', function () { r.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    wrap.querySelector('.is-right').addEventListener('click', function () { r.scrollBy({ left: step(), behavior: 'smooth' }); });
+  });
+</script>
