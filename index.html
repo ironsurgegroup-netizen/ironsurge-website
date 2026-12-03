@@ -208,6 +208,34 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
 @media (max-width:760px){.rev-grid{grid-template-columns:1fr}.rev{padding:26px 24px}.rev blockquote{font-size:16px}}
 section[id]{scroll-margin-top:70px}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* recent work: even grid, one consistent look */
+.gallery.work-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:340px}
+.gallery img,.card img,.also-i img{filter:saturate(.9) contrast(1.05) brightness(.98)}
+@media (max-width:960px){.gallery.work-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:280px}}
+@media (max-width:640px){.gallery.work-grid{grid-template-columns:1fr;grid-auto-rows:300px}}
+/* reviews ribbon */
+.rev-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px;cursor:grab}
+.rev-track::-webkit-scrollbar{display:none}
+.rev-track.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.rev-track .rev{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start}
+.rev-track .rev:hover{transform:none}
+@media (max-width:960px){.rev-track .rev{flex-basis:calc((100% - 24px)/2)}}
+@media (max-width:640px){.rev-track .rev{flex-basis:86%}}
+.rev-nav{display:flex;gap:10px}
+.rev-btn{width:48px;height:48px;border:1px solid #111;background:transparent;border-radius:2px;font-size:18px;cursor:pointer;transition:background .2s,color .2s}
+.rev-btn:hover{background:#111;color:#fff}
+@media (max-width:640px){.rev-nav{display:none}}
+.rev-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:28px 0 0;font-size:14px;color:var(--muted)}
+.rev-foot a{color:var(--gold-dark);font-weight:600;text-decoration:none}
+.rev-foot a:hover{text-decoration:underline}
+
+.rec-tag{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark);line-height:22px}
+/* footer social */
+footer .social{display:flex;gap:10px}
+footer .social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #333;border-radius:50%;color:#CFCBC2;transition:border-color .2s,color .2s}
+footer .social a:hover{border-color:var(--gold);color:var(--gold)}
+footer .social svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -315,12 +343,13 @@ section[id]{scroll-margin-top:70px}
       <a class="btn btn-dark" href="sms:7045606294">Start Your Project</a>
     </div>
     <h3 class="sub">Junk Removal &amp; Hauling &nbsp;<a href="junk-removal.html" style="font-family:Montserrat,sans-serif;font-size:14px;color:var(--gold-dark);text-decoration:none">See all &rarr;</a></h3>
-    <div class="gallery">
-      <figure class="g-wide g-tall"><img src="fridge-haul-2.jpg" alt="Refrigerator and freezer loaded for haul away" style="object-position:center 55%"><figcaption>Fridge &amp; freezer removal</figcaption></figure>
-      <figure class="g-tall"><img src="julie-haul.jpg" alt="Truck and trailer loaded with box springs and furniture" style="object-position:center 60%"><figcaption>Furniture &amp; mattress haul</figcaption></figure>
-      <figure class="g-tall"><img src="cleanout.jpg" alt="Bagged debris from a heavy cleanout" style="object-position:center 30%"><figcaption>Heavy cleanout · Bagged &amp; hauled</figcaption></figure>
-      <figure class="g-wide"><img src="teardown-before.jpg" alt="Timber carport before teardown" style="object-position:center 55%"><figcaption>Carport teardown · Before</figcaption></figure>
-      <figure class="g-wide"><img src="teardown-after.jpg" alt="Clean slab after teardown" style="object-position:center 70%"><figcaption>Carport teardown · After</figcaption></figure>
+    <div class="gallery work-grid">
+      <figure><img src="office-cleanout-truck-trailer.jpg" alt="Truck and trailer loaded with office chairs, a treadmill and an elliptical" loading="lazy" style="object-position:center 60%"><figcaption>Office cleanout &middot; Two loads</figcaption></figure>
+      <figure><img src="fridge-haul-4.jpg" alt="Refrigerator and freezer strapped on the trailer" loading="lazy" style="object-position:30% 60%"><figcaption>Fridge &amp; freezer removal</figcaption></figure>
+      <figure><img src="julie-haul.jpg" alt="Truck and trailer loaded with box springs and furniture" loading="lazy" style="object-position:center 65%"><figcaption>Furniture &amp; mattress haul</figcaption></figure>
+      <figure><img src="cleanout.jpg" alt="Crew in protective gear with bagged debris from a heavy cleanout" loading="lazy" style="object-position:center 35%"><figcaption>Heavy cleanout &middot; Bagged &amp; hauled</figcaption></figure>
+      <figure><img src="teardown-before.jpg" alt="Timber carport before teardown" loading="lazy" style="object-position:center 55%"><figcaption>Carport teardown &middot; Before</figcaption></figure>
+      <figure><img src="teardown-after.jpg" alt="Clean slab after the carport teardown" loading="lazy" style="object-position:center 70%"><figcaption>Carport teardown &middot; After</figcaption></figure>
     </div>
   </div>
 </section>
@@ -332,14 +361,22 @@ section[id]{scroll-margin-top:70px}
         <div class="eyebrow">Reviews</div>
         <h2>What Customers Say</h2>
       </div>
-      <a class="rev-score" href="https://www.google.com/search?q=Ironsurge+Group+LLC+Wilmington+NC+reviews" target="_blank" rel="noopener"><b>5.0</b><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>on Google &middot; Read reviews &rarr;</span></a>
+      <div class="rev-nav">
+        <button class="rev-btn" data-dir="-1" aria-label="Previous reviews">&#8592;</button>
+        <button class="rev-btn" data-dir="1" aria-label="Next reviews">&#8594;</button>
+      </div>
     </div>
-    <div class="rev-grid">
-      <figure class="rev"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;It was really a reasonable price and Jack was very professional and on time picking up the heavy stuff&hellip; I would highly recommend Jack from Ironsurge and will hire him again.&rdquo;</blockquote><figcaption><b>Julie N.</b><span>Google review</span></figcaption></figure>
-      <figure class="rev"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Jack was well-spoken, and the work done was professional and quick, especially for the price. Would hire again!&rdquo;</blockquote><figcaption><b>Sammy B.</b><span>Nextdoor recommendation</span></figcaption></figure>
-      <figure class="rev"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Jack is a fine young man trying to grow his business who I would hire again&hellip; He came promptly and worked hard.&rdquo;</blockquote><figcaption><b>Scott U.</b><span>Nextdoor recommendation</span></figcaption></figure>
-      <figure class="rev"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Great experience with Jack! Amazing customer service and skill.&rdquo;</blockquote><figcaption><b>Kari W.</b><span>Google review</span></figcaption></figure>
+    <div class="rev-grid rev-track">
+      <figure class="rev"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;What I expected to take 5 to 8 hours, they accomplished in 4. They were thoughtful, efficient, on time, and made sure I was pleased with their efforts when the job was completed.&rdquo;</blockquote><figcaption><b>Jim W.</b><span>Google review</span></figcaption></figure>
+      <figure class="rev"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;It was really a reasonable price and Jack was very professional and on time picking up the heavy stuff&hellip; I would highly recommend Jack from Ironsurge and will hire him again.&rdquo;</blockquote><figcaption><b>Julie N.</b><span>Google review</span></figcaption></figure>
+      <figure class="rev"><span class="rec-tag">Recommended on Nextdoor</span><blockquote>&ldquo;Jack was well-spoken, and the work done was professional and quick, especially for the price. Would hire again!&rdquo;</blockquote><figcaption><b>Sammy B.</b><span>Nextdoor recommendation</span></figcaption></figure>
+      <figure class="rev"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Jack was very prompt and always responded quickly to texts about the job. He was very kind and he got the job done effectively. I would recommend him if you need any hauling.&rdquo;</blockquote><figcaption><b>Vicki H.</b><span>Google review</span></figcaption></figure>
+      <figure class="rev"><span class="rec-tag">Recommended on Nextdoor</span><blockquote>&ldquo;Jack is a fine young man trying to grow his business who I would hire again&hellip; He came promptly and worked hard.&rdquo;</blockquote><figcaption><b>Scott U.</b><span>Nextdoor recommendation</span></figcaption></figure>
+      <figure class="rev"><span class="rec-tag">Recommended on Nextdoor</span><blockquote>&ldquo;He was right on time, he helped me position the carpet a couple of different ways. Highly recommend Jack, he will do quality work for you.&rdquo;</blockquote><figcaption><b>Susan C.</b><span>Nextdoor recommendation</span></figcaption></figure>
+      <figure class="rev"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Great experience with Jack! Amazing customer service and skill.&rdquo;</blockquote><figcaption><b>Kari W.</b><span>Google review</span></figcaption></figure>
+      <figure class="rev"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Amazing company and service!&rdquo;</blockquote><figcaption><b>Brayden H.</b><span>Google review</span></figcaption></figure>
     </div>
+    <p class="rev-foot"><a href="https://www.google.com/search?q=Ironsurge+Group+LLC+Wilmington+NC+reviews" target="_blank" rel="noopener">Read our reviews on Google &rarr;</a><span>Worked with us? Leave a review on <a href="https://www.google.com/search?q=Ironsurge+Group+LLC+Wilmington+NC+reviews" target="_blank" rel="noopener">Google</a> or <a href="https://nextdoor.com/page/ironsurge-group-llc" target="_blank" rel="noopener">Nextdoor</a></span></p>
   </div>
 </section>
 
@@ -349,7 +386,7 @@ section[id]{scroll-margin-top:70px}
       <div class="eyebrow">About</div>
       <h2>Local, owner operated, and built on real experience.</h2>
       <p>Ironsurge Group is owned and operated by Jack McMillan, a UNCW student who grew up helping his dad on residential construction jobs. With a truck, trailer, and tools ready to go, junk gets hauled off fast.</p>
-      <p>Every customer deals directly with the owner, gets a clear price before any work starts, and gets the job done by the same person they talked to.</p>
+      <p>Every customer deals directly with the owner and gets a clear price before any work starts.</p>
       <div class="actions" style="margin-top:30px;justify-content:center">
         <a class="btn btn-dark" href="tel:7045606294">Call (704) 560-6294</a>
       </div>
@@ -377,6 +414,11 @@ section[id]{scroll-margin-top:70px}
       <a href="tel:7045606294">(704) 560-6294</a>
       <a href="mailto:ironsurgegroup@gmail.com">ironsurgegroup@gmail.com</a>
       <span>Wilmington, NC</span>
+    </div>
+    <div class="social">
+      <a href="https://www.instagram.com/ironsurgegroup/" target="_blank" rel="noopener" aria-label="Ironsurge on Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+      <a href="https://nextdoor.com/page/ironsurge-group-llc" target="_blank" rel="noopener" aria-label="Ironsurge on Nextdoor"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a>
+      <a href="https://www.google.com/search?q=Ironsurge+Group+LLC+Wilmington+NC+reviews" target="_blank" rel="noopener" aria-label="Ironsurge reviews on Google"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></a>
     </div>
     <span>© 2026 Ironsurge Group LLC</span>
   </div>
@@ -411,6 +453,18 @@ section[id]{scroll-margin-top:70px}
       el.classList.add('rv');el.style.transitionDelay=((i%3)*80)+'ms';io.observe(el);
     });
   }
+})();
+</script>
+<script>
+(function(){
+  var t=document.querySelector('.rev-track');if(!t)return;
+  var down=false,x0=0,s0=0,moved=false;
+  t.addEventListener('mousedown',function(e){down=true;moved=false;x0=e.pageX;s0=t.scrollLeft;t.classList.add('dragging');});
+  window.addEventListener('mouseup',function(){down=false;t.classList.remove('dragging');});
+  t.addEventListener('mousemove',function(e){if(!down)return;e.preventDefault();t.scrollLeft=s0-(e.pageX-x0);});
+  document.querySelectorAll('.rev-btn').forEach(function(b){b.addEventListener('click',function(){
+    var w=t.querySelector('.rev').offsetWidth+24;t.scrollBy({left:w*parseInt(b.dataset.dir,10),behavior:'smooth'});
+  });});
 })();
 </script>
 </body>
